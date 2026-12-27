@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Store | Ropa, zapatillas y accesorios</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--hueso:#f4f4f1;--cemento:#b9b9b4;--asfalto:#4a4a48;--negro:#0b0b0b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--hueso);color:var(--negro);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:hidden}
+h1,h2,.logo{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4vw;border-bottom:3px solid var(--negro)}
+.logo{font-size:1.6rem}
+button{font:700 .95rem Archivo,sans-serif;cursor:pointer;border:2px solid var(--negro);background:transparent;color:inherit;padding:9px 16px}
+button:hover,button[aria-pressed=true]{background:var(--negro);color:var(--hueso)}
+:focus-visible{outline:3px dashed var(--asfalto);outline-offset:3px}
+.hero{padding:3vw 4vw 0}
+h1{font-size:25.5vw;white-space:nowrap;text-align:center;line-height:1}
+.hero div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding:20px 0 70px}
+.hero p{max-width:34ch;font-size:1.2rem}
+.cta{background:var(--negro);color:var(--hueso);padding:18px 34px;font-weight:700;text-decoration:none}
+.cinta{background:var(--negro);color:var(--hueso);transform:rotate(-2deg) scale(1.04);overflow:hidden;white-space:nowrap;padding:12px 0;font:1.7rem Anton,sans-serif;text-transform:uppercase}
+.cinta span{display:inline-block;animation:correr 22s linear infinite}
+@keyframes correr{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.cinta span{animation:none}html{scroll-behavior:auto}}
+main{padding:80px 4vw}
+h2{font-size:clamp(2.6rem,7vw,5.5rem)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:3px;background:var(--negro);border:3px solid var(--negro)}
+article{background:var(--hueso);display:flex;flex-direction:column;position:relative}
+.foto{flex:1;min-height:220px;background:var(--cemento);display:grid;place-items:center}
+.foto svg{width:68%;max-height:420px}
+.info{padding:14px}
+.info b{display:block}
+.precio{font-family:"Space Mono",monospace}
+.tallas{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.tallas button{padding:3px 9px;font:.8rem "Space Mono",monospace}
+.add{width:100%}
+.big{grid-column:span 2;grid-row:span 2}
+.big .foto{background:var(--asfalto)}
+.sello{position:absolute;top:14px;left:-4px;background:var(--negro);color:var(--hueso);padding:3px 14px;transform:rotate(-4deg);font-family:Anton,sans-serif;text-transform:uppercase}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(400px,100%);border:0;border-left:3px solid var(--negro);background:var(--hueso);color:var(--negro);padding:24px}
+dialog::backdrop{background:#000a}
+li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--cemento)}
+li button{padding:2px 8px}
+footer{background:var(--negro);color:var(--hueso);padding:50px 4vw}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.big{grid-row:auto}.foto{min-height:160px}.info{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">Test Store</span>
+  <button id="abrir">Bolsa (<span id="n">0</span>)</button>
+</header>
+
+<section class="hero">
+  <h1>Test Store</h1>
+  <div>
+    <p>Ropa, zapatillas y accesorios para la calle. Elige tu talla y arma tu look.</p>
+    <a class="cta" href="#catalogo">Ver el catálogo</a>
+  </div>
+</section>
+<div class="cinta" aria-hidden="true"></div>
+
+<main id="catalogo">
+  <h2>Lo nuevo</h2>
+  <nav id="filtros" aria-label="Categorías"></nav>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer><h2>Test Store</h2><p>Versión de prueba. Los productos y precios son de ejemplo.</p></footer>
+
+<dialog id="bolsa">
+  <h2>Tu bolsa</h2>
+  <ul id="lista"></ul>
+  <p style="margin:20px 0">Total: <b class="precio" id="total"></b></p>
+  <p style="margin-bottom:20px">Los pedidos y pagos se activarán en la siguiente etapa.</p>
+  <button id="cerrar">Seguir mirando</button>
+</dialog>
+
+<script>
+// Siluetas temporales: luego se reemplazan por tus fotos
+const forma={
+ polera:'M35 22Q50 2 65 22L84 32 96 76 82 80 75 52V92H25V52L18 80 4 76 16 32Z',
+ polo:'M34 14Q50 28 66 14L94 30 85 48 74 43V90H26V43L15 48 6 30Z',
+ pantalon:'M30 8H70L80 94H60L50 40 40 94H20Z',
+ zapatilla:'M6 48L30 44 40 58 56 46 72 62Q94 64 95 76V84H6Z',
+ gorra:'M18 62Q20 24 52 24T80 62L97 72 62 70 18 70Z',
+ mochila:'M36 22Q36 6 50 6T64 22Q80 26 80 46V92H20V46Q20 26 36 22ZM34 60V80H66V60Z'
+};
+const P=[
+ ['Polera Concreto','Ropa',129,'polera',['S','M','L','XL'],'Drop 01'],
+ ['Zapatilla Asfalto','Zapatillas',249,'zapatilla',['39','40','41','42','43']],
+ ['Polo Bloque','Ropa',69,'polo',['S','M','L','XL']],
+ ['Gorra Esquina','Accesorios',49,'gorra',['Única'],'Últimas'],
+ ['Cargo Vereda','Ropa',149,'pantalon',['28','30','32','34']],
+ ['Mochila Ruta','Accesorios',119,'mochila',['Única']],
+ ['Zapatilla Humo','Zapatillas',229,'zapatilla',['38','39','40','41']]
+];
+const $=id=>document.getElementById(id), bolsa=[], talla={};
+document.querySelector('.cinta').innerHTML=('<span>'+'Drop 01 disponible ✱ Ropa ✱ Zapatillas ✱ Accesorios ✱ '.repeat(3)+'</span>').repeat(2);
+
+function pintar(cat='Todo'){
+  $('filtros').innerHTML=['Todo','Ropa','Zapatillas','Accesorios'].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  $('grid').innerHTML=P.map((p,i)=>cat!=='Todo'&&p[1]!==cat?'':`
+  <article class="${i===0&&cat==='Todo'?'big':''}">
+    ${p[5]?`<span class="sello">${p[5]}</span>`:''}
+    <div class="foto"><svg viewBox="0 0 100 100" role="img" aria-label="${p[0]}"><path fill="#0b0b0b" fill-rule="evenodd" stroke="#f4f4f1" stroke-width=".8" d="${forma[p[3]]}"/></svg></div>
+    <div class="info"><b>${p[0]}</b><span class="precio">S/ ${p[2]}</span>
+      <div class="tallas">${p[4].map(t=>`<button data-i="${i}" data-t="${t}" aria-pressed="${talla[i]===t}">${t}</button>`).join('')}</div>
+      <button class="add" data-add="${i}">Agregar a la bolsa</button>
+    </div>
+  </article>`).join('');
+}
+function verBolsa(){
+  $('n').textContent=bolsa.length;
+  $('lista').innerHTML=bolsa.map((b,k)=>`<li><span>${P[b.i][0]}, talla ${b.t}<br><span class="precio">S/ ${P[b.i][2]}</span></span><button data-quitar="${k}">Quitar</button></li>`).join('')||'<li>Aún está vacía. Agrega algo del catálogo.</li>';
+  $('total').textContent='S/ '+bolsa.reduce((s,b)=>s+P[b.i][2],0);
+}
+let actual='Todo';
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const d=b.dataset;
+  if(d.cat){actual=d.cat;pintar(actual)}
+  if(d.t){talla[d.i]=d.t;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  if(d.add){
+    const t=P[d.add][4].length===1?P[d.add][4][0]:talla[d.add];
+    if(!t){b.textContent='Elige una talla primero';return}
+    bolsa.push({i:+d.add,t});b.textContent='Agregado a la bolsa';verBolsa();
+  }
+  if(d.quitar){bolsa.splice(+d.quitar,1);verBolsa()}
+  if(b.id==='abrir')$('bolsa').showModal();
+  if(b.id==='cerrar')$('bolsa').close();
+});
+pintar();verBolsa();
+</script>
+</body>
+</html>
