@@ -221,6 +221,60 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #000
 .medidas{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .medidas span{border:1px solid #ddd;border-radius:3px;padding:1px 7px}
 @media(max-width:760px){.cab{padding:22px 16px;gap:8px}.cab select{font-size:.75rem;padding:7px}#filtros button{padding:0;border:0}#filtros button span{width:auto;padding:8px 14px}#filtros button:not([aria-pressed=true]) span{box-shadow:inset 0 0 0 1px #ccc;border-radius:3px}.colores button{width:34px;height:34px}}
+.cuerpo{grid-template-columns:190px 1fr;grid-template-rows:auto 1fr;row-gap:14px}
+#filtros{grid-row:1/span 2}
+.barra{grid-column:2;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:.85rem;color:#666}
+.barra select#orden{border:1px solid #000;border-radius:30px;padding:8px 14px;background:#fff;color:#000}
+.galeria{grid-column:2}
+.ultimas{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:7px;background:#fff;padding:9px 12px;border-radius:6px;box-shadow:0 6px 18px #0002;pointer-events:none}
+.ultimas b{font:800 .72rem Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#c40d1c}
+.ultimas i{display:flex;gap:3px}
+.ultimas u{flex:1;height:4px;border-radius:4px;background:#e4e4e1}
+.ultimas u.on{background:#d5101f}
+#filtros,.menu{scrollbar-width:none}
+#filtros::-webkit-scrollbar,.menu::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+.cuerpo{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+#filtros{grid-row:auto;align-items:center;gap:10px;padding:2px 6px}
+.barra,.galeria{grid-column:1}
+.menu{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:2px}
+.menu button{font-size:.95rem;padding:8px 11px}
+#filtros button,#filtros button[aria-pressed=true]{flex:none;border:0;border-radius:0;background:none;padding:0;box-shadow:none}
+#filtros button span,#filtros button:not([aria-pressed=true]) span{box-shadow:none;padding:10px 16px;line-height:1}
+#filtros button span::before{transform:skewX(-14deg) scaleX(1);background:#ececea}
+#filtros button[aria-pressed=true] span::before{background:#000}
+.tend{font-size:.56rem;padding:5px 8px;letter-spacing:.06em;left:7px;top:9px}
+.tend i{display:none}
+.fav{width:32px;height:32px;top:5px;right:5px}
+.fav svg{width:17px;height:17px}
+.ultimas{left:6px;right:6px;bottom:6px;padding:7px 8px}
+.ultimas b{font-size:.6rem;letter-spacing:.02em}
+}
+/* Selección limpia: sin formas inclinadas */
+.menu button::before,#filtros button span::before{content:none!important}
+.menu button,.menu button:hover,.menu button[aria-pressed=true]{background:none;color:#000}
+.menu button[data-cat=Descuentos]{color:#d5101f}
+.menu button::after{content:"";position:absolute;left:13px;right:13px;bottom:1px;height:3px;border-radius:3px;background:#000;opacity:0;transition:opacity .2s}
+.menu button:hover::after{opacity:.25}
+.menu button[aria-pressed=true]::after{opacity:1}
+.menu button[data-cat=Descuentos]::after{background:#d5101f}
+#filtros b{border:0;padding:0 14px}
+#filtros button,#filtros button:hover{border:0}
+#filtros button span,#filtros button:hover span,#filtros button[aria-pressed=true] span{border-radius:30px;transform:none;transition:background .2s,color .2s}
+#filtros button:hover span{background:#f1f1ef}
+#filtros button[aria-pressed=true] span{background:#000;color:#fff}
+.ultimas{left:10px;right:auto;bottom:10px;flex-direction:row;align-items:center;gap:8px;border-radius:30px;padding:7px 13px 7px 11px;font:700 .76rem Archivo,sans-serif;color:#000;white-space:nowrap}
+.ultimas em{width:8px;height:8px;border-radius:50%;background:#d5101f;animation:aviso 1.6s ease-in-out infinite}
+@keyframes aviso{50%{opacity:.3}}
+@media(max-width:760px){
+.menu button::after{left:11px;right:11px}
+#filtros button span,#filtros button:not([aria-pressed=true]) span{background:#f1f1ef}
+#filtros button[aria-pressed=true] span{background:#000}
+.ultimas{left:6px;right:auto;bottom:6px;gap:5px;padding:5px 8px;font-size:.62rem}
+.ultimas em{width:6px;height:6px}
+}
+@media(prefers-reduced-motion:reduce){.ultimas em{animation:none}}
+#filtros button:not([aria-pressed=true]) span{border-radius:30px}
 </style>
 </head>
 <body class="cerrado">
@@ -241,8 +295,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #000
  <div class="acc"><input id="buscar" type="search" placeholder="Buscar" aria-label="Buscar"><button id="favs" aria-pressed="false">♡ <span id="nf">0</span></button></div>
 </header>
 <main id="catalogo">
- <div class="cab"><span class="eco" aria-hidden="true">ESTILO &amp; FINURA</span><h2 class="titulo" id="titulo"></h2><select id="orden" aria-label="Ordenar"><option value="">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></div>
- <div class="cuerpo"><aside id="filtros" aria-label="Filtros"></aside><div class="galeria" id="galeria"></div></div>
+ <div class="cab"><span class="eco" aria-hidden="true">ESTILO &amp; FINURA</span><h2 class="titulo" id="titulo"></h2></div>
+ <div class="cuerpo"><aside id="filtros" aria-label="Filtros"></aside><div class="barra"><label for="orden">Ordenar por</label><select id="orden" aria-label="Ordenar"><option value="">Destacados</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></div><div class="galeria" id="galeria"></div></div>
 </main>
 <footer><h2>Test Store</h2><p>Estilo &amp; finura. Versión de prueba: productos y precios de ejemplo.</p></footer>
 <script>
@@ -289,7 +343,7 @@ function pintar(){
    return `<article class="prod">
    <div class="ver"><div class="zoom">${p.foto?`<img src="${p.foto}" alt="${p.n}">`:dib(c,`role="img" aria-label="${p.n}"`)}</div>
      ${off?`<span class="cinta45">-${off}%</span>`:p.top?'<span class="tend"><i>↗</i> Tendencia</span>':''}
-     ${p.s<=3?`<span class="stock">¡Quedan ${p.s}!</span>`:''}
+     ${p.s<=3?`<span class="ultimas"><em></em>${p.s===1?'Última unidad':'Últimas '+p.s+' unidades'}</span>`:''}
      <button class="fav" data-fav="${i}" aria-label="Me gusta" aria-pressed="${favs.has(i)}">${CORAZON}</button></div>
    <div class="colores">${tonos.map((_,k)=>`<button data-color="${k}" data-i="${i}" aria-label="Color ${k+1}" aria-pressed="${k===c}">${dib(k,'aria-hidden="true"')}</button>`).join('')}</div>
    <h3>${p.n}</h3><p>${p.d}</p>
